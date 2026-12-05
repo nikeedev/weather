@@ -123,7 +123,7 @@ async fn main() -> Result<(), reqwest::Error> {
 
     // just view help because user asked, exit then
     if args.contains(&"help".to_string()) || args.contains(&"--help".to_string()) {
-        println!("usage: ./weather-rs [--short] [--lat <lat>] [--long <long>] [--name <name>] [--place <callname>]");
+        println!("usage: ./weather [--short] [--lat <lat>] [--long <long>] [--name <name>] [--place <callname>]");
         println!("\t--short: outputs the weather in a short format");
         println!("\t--lat <int>, --long <int>: change the coordiantes for the weather (Norway only)");
         println!("\t--name <string>: give a name to the place if you use the coordinates");
@@ -226,7 +226,7 @@ async fn main() -> Result<(), reqwest::Error> {
             "https://api.met.no/weatherapi/locationforecast/2.0/complete?lat={lat}&lon={long}&altitude=76"
         ))
         .header(CONTENT_TYPE, "application/json")
-        .header(USER_AGENT, "weather-rs/1.2.0 github.com/nikeedev/")
+        .header(USER_AGENT, "weather/1.2.1 nikeedev")
         .send()
         .await?;    
     
@@ -302,7 +302,5 @@ async fn main() -> Result<(), reqwest::Error> {
         
     }
     
-     
-
     Ok(())
 }
