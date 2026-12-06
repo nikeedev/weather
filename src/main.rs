@@ -223,7 +223,7 @@ async fn main() -> Result<(), reqwest::Error> {
 
     let before_locast = client
         .get(format!(
-            "https://api.met.no/weatherapi/locationforecast/2.0/complete?lat={lat}&lon={long}&altitude=76"
+            "https://api.met.no/weatherapi/locationforecast/2.0/complete?lat={lat}&lon={long}"
         ))
         .header(CONTENT_TYPE, "application/json")
         .header(USER_AGENT, "weather/1.2.1 nikeedev")
